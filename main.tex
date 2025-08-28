@@ -1,0 +1,545 @@
+\documentclass[a4paper,12pt,openright]{book}
+%\documentclass[a4paper, 12pt, openright, draft]{book}  Nalogo preverite tudi z opcijo draft, ki pokaže, katere vrstice so predolge! Pozor, v draft opciji, se slike ne pokažejo!
+ 
+\usepackage[utf8]{inputenc}   % omogoča uporabo slovenskih črk kodiranih v formatu UTF-8
+\usepackage[slovene,english]{babel}    % naloži, med drugim, slovenske delilne vzorce
+\usepackage[pdftex]{graphicx}  % omogoča vlaganje slik različnih formatov
+\usepackage{fancyhdr}          % poskrbi, na primer, za glave strani
+\usepackage{amssymb}           % dodatni matematični simboli
+\usepackage{amsmath}           % eqref, npr.
+\usepackage{hyperxmp}
+\usepackage[hyphens]{url}
+\usepackage{csquotes}
+\usepackage[pdftex, colorlinks=true,
+						citecolor=black, filecolor=black, 
+						linkcolor=black, urlcolor=black,
+						pdfproducer={LaTeX}, pdfcreator={LaTeX}]{hyperref}
+
+\usepackage{color}
+\usepackage{soul}
+
+\usepackage[
+backend=biber,
+style=numeric,
+sorting=nty,
+]{biblatex}
+
+
+\addbibresource{literatura.bib} %Imports bibliography file
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%	DIPLOMA INFO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\ttitle}{Virtualna Histeroskopija}
+\newcommand{\ttitleEn}{Virtual Histeroscopy}
+\newcommand{\tsubject}{\ttitle}
+\newcommand{\tsubjectEn}{\ttitleEn}
+\newcommand{\tauthor}{Ilija Gavrilović}
+\newcommand{\tkeywords}{navidezna resničnost, histeroskopija, simulacija}
+\newcommand{\tkeywordsEn}{virtual reality, histeroscopy, simluation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%	HYPERREF SETUP
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\hypersetup{pdftitle={\ttitle}}
+\hypersetup{pdfsubject=\ttitleEn}
+\hypersetup{pdfauthor={\tauthor}}
+\hypersetup{pdfkeywords=\tkeywordsEn}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% postavitev strani
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+
+\addtolength{\marginparwidth}{-20pt} % robovi za tisk
+\addtolength{\oddsidemargin}{40pt}
+\addtolength{\evensidemargin}{-40pt}
+
+\renewcommand{\baselinestretch}{1.3} % ustrezen razmik med vrsticami
+\setlength{\headheight}{15pt}        % potreben prostor na vrhu
+\renewcommand{\chaptermark}[1]%
+{\markboth{\MakeUppercase{\thechapter.\ #1}}{}} \renewcommand{\sectionmark}[1]%
+{\markright{\MakeUppercase{\thesection.\ #1}}} \renewcommand{\headrulewidth}{0.5pt} \renewcommand{\footrulewidth}{0pt}
+\fancyhf{}
+\fancyhead[LE,RO]{\sl \thepage} 
+%\fancyhead[LO]{\sl \rightmark} \fancyhead[RE]{\sl \leftmark}
+\fancyhead[RE]{\sc \tauthor}              % dodal Solina
+\fancyhead[LO]{\sc Diplomska naloga}     % dodal Solina
+
+
+\newcommand{\BibLaTeX}{{\sc Bib}\LaTeX}
+\newcommand{\BibTeX}{{\sc Bib}\TeX}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% naslovi
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+
+\newcommand{\autfont}{\Large}
+\newcommand{\titfont}{\LARGE\bf}
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+\setcounter{tocdepth}{1}	      % globina kazala
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% konstrukti
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\newtheorem{izrek}{Izrek}[chapter]
+\newtheorem{trditev}{Trditev}[izrek]
+\newenvironment{dokaz}{\emph{Dokaz.}\ }{\hspace{\fill}{$\Box$}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% PDF-A
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% define medatata
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\Title{\ttitle}
+\def\Author{\tauthor, ig80333@student.uni-lj.si}
+\def\Subject{\ttitleEn}
+\def\Keywords{\tkeywordsEn}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% \convertDate converts D:20080419103507+02'00' to 2008-04-19T10:35:07+02:00
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\convertDate{%
+    \getYear
+}
+
+{\catcode`\D=12
+ \gdef\getYear D:#1#2#3#4{\edef\xYear{#1#2#3#4}\getMonth}
+}
+\def\getMonth#1#2{\edef\xMonth{#1#2}\getDay}
+\def\getDay#1#2{\edef\xDay{#1#2}\getHour}
+\def\getHour#1#2{\edef\xHour{#1#2}\getMin}
+\def\getMin#1#2{\edef\xMin{#1#2}\getSec}
+\def\getSec#1#2{\edef\xSec{#1#2}\getTZh}
+\def\getTZh +#1#2{\edef\xTZh{#1#2}\getTZm}
+\def\getTZm '#1#2'{%
+    \edef\xTZm{#1#2}%
+    \edef\convDate{\xYear-\xMonth-\xDay T\xHour:\xMin:\xSec+\xTZh:\xTZm}%
+}
+
+%\expandafter\convertDate\pdfcreationdate 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% get pdftex version string
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\newcount\countA
+\countA=\pdftexversion
+\advance \countA by -100
+\def\pdftexVersionStr{pdfTeX-1.\the\countA.\pdftexrevision}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% XMP data
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\usepackage{xmpincl}
+%\includexmp{pdfa-1b}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% pdfInfo
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\pdfinfo{%
+    /Title    (\ttitle)
+    /Author   (\tauthor, damjan@cvetan.si)
+    /Subject  (\ttitleEn)
+    /Keywords (\tkeywordsEn)
+    /ModDate  (\pdfcreationdate)
+    /Trapped  /False
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\selectlanguage{slovene}
+\frontmatter
+\setcounter{page}{1} %
+\renewcommand{\thepage}{}       % preprečimo težave s številkami strani v kazalu
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%naslovnica
+ \thispagestyle{empty}%
+   \begin{center}
+    {\large\sc Univerza v Ljubljani\\%
+%      Fakulteta za elektrotehniko\\% za študijski program Multimedija
+%      Fakulteta za upravo\\% za študijski program Upravna informatika
+      Fakulteta za računalništvo in informatiko\\%
+%      Fakulteta za matematiko in fiziko\\% za študijski program Računalništvo in matematika
+     }
+    \vskip 10em%
+    {\autfont \tauthor\par}%
+    {\titfont \ttitle \par}%
+    {\vskip 3em \textsc{DIPLOMSKO DELO\\[5mm]         % dodal Solina za ostale študijske programe
+%    VISOKOŠOLSKI STROKOVNI ŠTUDIJSKI PROGRAM\\ PRVE STOPNJE\\ RAČUNALNIŠTVO IN INFORMATIKA}\par}%
+     UNIVERZITETNI  ŠTUDIJSKI PROGRAM\\ PRVE STOPNJE\\ RAČUNALNIŠTVO IN INFORMATIKA}\par}%
+%    INTERDISCIPLINARNI UNIVERZITETNI\\ ŠTUDIJSKI PROGRAM PRVE STOPNJE\\ MULTIMEDIJA}\par}%
+%    INTERDISCIPLINARNI UNIVERZITETNI\\ ŠTUDIJSKI PROGRAM PRVE STOPNJE\\ UPRAVNA INFORMATIKA}\par}%
+%    INTERDISCIPLINARNI UNIVERZITETNI\\ ŠTUDIJSKI PROGRAM PRVE STOPNJE\\ RAČUNALNIŠTVO IN MATEMATIKA}\par}%
+    \vfill\null%
+% izberite pravi habilitacijski naziv mentorja!
+    {\large \textsc{Mentor}: prof. dr. Ciril Bohak\par}%
+    {\vskip 2em \large Ljubljana, \the\year \par}%
+\end{center}
+% prazna stran
+%\clearemptydoublepage      
+% izjava o licencah itd. se izpiše na hrbtni strani naslovnice
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%copyright stran
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% stran 3 med uvodnimi listi
+\thispagestyle{empty}
+\
+\vfill
+
+\bigskip
+\noindent\textbf{Kandidat:} Ilija Gavrilović\\
+\noindent\textbf{Naslov:} Virtualna Histeroskopija\\
+% vstavite ustrezen naziv študijskega programa!
+\noindent\textbf{Vrsta naloge:} Diplomska naloga na univerzitetnem programu prve stopnje Računalništvo in informatika \\
+% izberite pravi habilitacijski naziv mentorja!
+\noindent\textbf{Mentor:} prof. dr. Ciril Bohak\\
+
+\bigskip
+\noindent\textbf{Opis:}\\
+V diplomski nalogi razvijamo simulacijo histeroskopije v navidezni resničnosti za medicinsko izobraževanje. Osredotočamo se na 3D-modeliranje maternice, interaktivno upravljanje histeroskopa in uporabniški vmesnik z vizualno ter tekstovno povratno informacijo. Simulacijo smo razvili v okolju Unity in jo implementirali na napravo Meta Quest 2. Z uporabniško evalvacijo preverjamo realističnost, uporabnost in učni učinek rešitve.
+
+\bigskip
+\noindent\textbf{Title:} Virtual Histeroscopy
+
+\bigskip
+\noindent\textbf{Description:}\\
+My thesis focuses on developing a virtual reality simulation of hysteroscopy for medical education. It includes 3D modeling of the uterus, interactive control of the hysteroscope, and a user interface with visual and textual feedback. The simulation was developed in Unity and deployed on the Meta Quest 2 headset. We evaluate its realism, usability, and educational impact through user testing.
+
+\vfill
+
+
+
+\vspace{2cm}
+
+% prazna stran
+\clearemptydoublepage
+
+% zahvala
+\thispagestyle{empty}\mbox{}\vfill\null\it%
+\noindent
+Iskreno se zahvaljujem svojemu mentorju, prof. dr. Cirilu Bohaku, za strokovno pomoč, usmerjanje in podporo pri pripravi diplomskega dela. Prav tako se zahvaljujem vsem, ki so me tekom študija spodbujali, verjeli vame in mi stali ob strani.
+
+\rm\normalfont
+
+% prazna stran
+\clearemptydoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% posvetilo, če sama zahvala ne zadošča :-)
+\thispagestyle{empty}\mbox{}{\vskip0.20\textheight}\mbox{}\hfill\begin{minipage}{0.55\textwidth}%
+Hvala mama in tata.
+\normalfont\end{minipage}
+
+% prazna stran
+\clearemptydoublepage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% kazalo
+\pagestyle{empty}
+\def\thepage{}% preprečimo težave s številkami strani v kazalu
+\tableofcontents{}
+
+
+% prazna stran
+\clearemptydoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% seznam kratic
+
+\chapter*{Seznam uporabljenih kratic}
+
+\noindent\begin{tabular}{p{0.11\textwidth}|p{.39\textwidth}|p{.39\textwidth}}    % po potrebi razširi prvo kolono tabele na račun drugih dveh!
+  {\bf kratica} & {\bf angleško}                              & {\bf slovensko} \\ \hline
+  {\bf VR}      & virtual reality               & navidezna resničnost \\
+  {\bf URP}      & Universal Render Pipeline              & Univerzalni cevovod za upodabljanje \\
+  {\bf LOD}      & Level of Detail            & Stopnja Podrobnosti \\
+%  \dots & \dots & \dots \\
+\end{tabular}
+
+
+% prazna stran
+\clearemptydoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% povzetek
+\phantomsection
+\addcontentsline{toc}{chapter}{Povzetek}
+\chapter*{Povzetek}
+
+\noindent\textbf{Naslov:} \ttitle
+\bigskip
+
+\noindent\textbf{Avtor:} \tauthor
+\bigskip
+
+%\noindent\textbf{Povzetek:} 
+\noindent V diplomskem delu razvijamo simulacijo histeroskopije v navidezni resničnosti, namenjeno medicinskemu izobraževanju. Obravnavani problem je pomanjkanje varnega, cenovno dostopnega in ponovljivega okolja za učenje zahtevnih diagnostičnih postopkov. V ta namen smo v okolju Unity razvili interaktivno VR simulacijo z natančno 3D-rekonstrukcijo maternice, vmesnikom za upravljanje histeroskopa ter sprotno vizualno in tekstovno povratno informacijo. Simulacija deluje na napravi Meta Quest 2. Uporabniška evalvacija kaže na visoko stopnjo realističnosti, dobre uporabniške izkušnje in pozitiven učni učinek. Prispevek naloge je razvoj učinkovitega VR učnega okolja, ki podpira sodobne pristope v medicinski edukaciji.
+
+\bigskip
+
+\noindent\textbf{Ključne besede:} \tkeywords.
+% prazna stran
+\clearemptydoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% abstract
+\phantomsection
+\selectlanguage{english}
+\addcontentsline{toc}{chapter}{Abstract}
+\chapter*{Abstract}
+
+\noindent\textbf{Title:} \ttitleEn
+\bigskip
+
+\noindent\textbf{Author:} \tauthor
+\bigskip
+
+%\noindent\textbf{Abstract:} 
+\noindent This thesis presents the development of a virtual reality hysteroscopy simulation for medical education. The core problem addressed is the lack of safe, affordable, and repeatable environments for learning complex diagnostic procedures. To solve this, we created an interactive VR simulation in Unity, featuring a detailed 3D model of the uterus, hysteroscope control interface, and real-time visual and textual feedback. The simulation runs on the Meta Quest 2 headset. User evaluation shows a high degree of realism, good usability, and strong educational impact. The main contribution is an effective VR learning tool that supports modern approaches to medical training.
+\bigskip
+
+\noindent\textbf{Keywords:} \tkeywordsEn.
+\selectlanguage{slovene}
+% prazna stran
+\clearemptydoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mainmatter
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\chapter{Uvod}
+Z razvojem tehnologije navidezne resničnosti (VR) se v zadnjih letih odpirajo nove možnosti za njeno uporabo na področju izobraževanja, zlasti tam, kjer tradicionalni pristopi naletijo na omejitve. Medicinsko izobraževanje je eno izmed takih področij, kjer so praktične izkušnje ključnega pomena, vendar pa dostop do realnih primerov, opreme in nadzora strokovnjakov pogosto omejen. Prav zato se simulacijski sistemi, zlasti tisti v navidezni resničnosti, vse pogosteje uporabljajo kot orodje za učenje in vadbo zahtevnih postopkov.
+
+Eden takšnih diagnostičnih postopkov je histeroskopija, minimalno invazivna preiskava notranjosti maternice, ki zahteva natančnost, tehnično znanje in obvladovanje zapletenih gibov z uporabo specializiranih instrumentov. Zaradi tveganj, ki jih nepravilno izveden postopek lahko predstavlja za pacientke, in zahtevnosti samega postopka je učenje histeroskopije na realnih primerih pogosto omejeno in stresno za začetnike. Tu se ponuja priložnost za uporabo VR simulacije, ki omogoča ponovljivo, varno in cenovno dostopno vadbo v realističnem okolju.
+
+Cilj diplomske naloge je razviti interaktivno VR simulacijo histeroskopije, ki bo delovala na napravi Meta Quest 2 ter bo vključevala 3D-model maternice, kontrolni sistem za upravljanje histeroskopa ter uporabniški vmesnik s sprotno povratno informacijo. Simulacija je zasnovana z uporabo razvojnega okolja Unity in vključuje tudi elemente ocenjevanja uporabniške izkušnje ter učnega potenciala.
+
+V nadaljevanju naloge predstavimo teoretična izhodišča o histeroskopiji, pomen medicinskih simulacij in izzive, povezane z modeliranjem anatomije v VR. V eksperimentalnem delu predstavimo proces razvoja simulacije, ključne tehnične rešitve ter rezultate uporabniškega testiranja, ki kažejo na učinkovitost predlaganega sistema.
+
+\chapter{Motivacija}
+\label{ch0}
+
+Medicinska izobraževalna praksa zahteva natančno usposabljanje bodočih strokovnjakov, zlasti na področjih, kjer je neposreden stik s pacientom omejen zaradi zahtevnosti postopkov, pomanjkanja virov ali etičnih razlogov. Eden takšnih postopkov je histeroskopija – diagnostična in terapevtska metoda pregleda notranjosti maternice z uporabo optičnega instrumenta. Ker gre za invaziven postopek, je za učinkovito izvajanje potrebna izurjenost, ki pa jo je težko pridobiti brez ponavljajoče se, varne in nadzorovane prakse.
+
+Trenutno se večina izobraževanja o histeroskopiji izvaja bodisi teoretično bodisi z asistiranjem izkušenim specialistom. Tak način učenja ne omogoča zadostne aktivne vključenosti in ne nudi dovolj priložnosti za ponavljanje, kar upočasnjuje napredek študentov in povečuje možnost napak v realnih kliničnih situacijah. Poleg tega tradicionalne metode usposabljanja pogosto zahtevajo drago opremo, fizično prisotnost mentorjev in so prostorsko omejene na medicinske ustanove.
+
+S hitrim razvojem tehnologij navidezne resničnosti se odpirajo možnosti za razvoj interaktivnih simulacij, ki lahko to vrzel učinkovito zapolnijo. VR omogoča ustvarjanje realistično poustvarjenih situacij, v katerih se lahko študenti učijo z lastno izkušnjo, brez tveganja za paciente. Takšne simulacije omogočajo tudi objektivno merjenje uspešnosti, sledenje napredku in personalizirano učenje.
+
+Razvoj simulacije histeroskopije v navidezni resničnosti predstavlja zato pomemben korak k digitalizaciji in modernizaciji medicinskega izobraževanja. Poleg tega predstavlja zanimiv multidisciplinaren izziv na presečišču računalništva, medicinske vizualizacije, 3D-modeliranja in uporabniške izkušnje, kar motivira tudi z vidika računalniške stroke. S to diplomsko nalogo želimo prispevati k razvoju dostopnih, učinkovitih in sodobnih učnih orodij, ki bodo v prihodnosti lahko dopolnila ali celo nadomestila del tradicionalnega usposabljanja v medicini.
+
+
+\chapter{Pregled področja in sorodnih del}
+\label{ch1}
+
+Uporaba navidezne resničnosti (VR) v medicinski izobrazbi in simulacijah je v zadnjem desetletju doživela izrazit razvoj. Zlasti na področju ginekologije in reproduktivnega zdravja, kjer invazivnost postopkov, občutljivost anatomije in potreba po ponovljivem učenju zahtevajo natančne in realistične simulacije, je VR postal nepogrešljivo orodje. Histeroskopija, ki omogoča pregled notranjosti maternice, predstavlja kompleksno veščino, katere učenje na pacientkah je z vidika etike in varnosti problematično. Zato je razvoj realističnih simulacijskih okolij izredno pomemben.
+
+V okviru Laboratorija za računalniško grafiko in multimedije (LGM) na Fakulteti za računalništvo in informatiko Univerze v Ljubljani je bila razvita inovativna simulacija virtualne histeroskopije z uporabo podrobno rekonstruiranega modela maternice, realistično interakcijo z uporabnikom in vključeno funkcionalnostjo za izobraževanje in trening \cite{vrhysteroscopy2024}. Mentor mojega diplomskega dela, doc. dr. Ciril Bohak, je skupaj s sodelavci z Oddelka za ginekologijo Univerzitetnega kliničnega centra Ljubljana (dr. Eva Boneš, dr. Marco Gergolet) in člani LGM (Žiga Lesar, izr. prof. dr. Matija Marolt) razvil sistem, ki temelji na lastnem modelu maternice in vključuje interaktivni uporabniški vmesnik za upravljanje endoskopa v virtualnem okolju.
+
+Omenjeni projekt je dostopen tudi kot odprtokodni repozitorij UterUS \cite{uterusgithub}, ki predstavlja osnovo tudi za moje delo. Znotraj njega se nahajajo 3D modeli, interakcijski sistem in podporna dokumentacija, kar omogoča nadaljnjo nadgradnjo simulacije v smeri večje vizualne in funkcionalne realističnosti.
+
+Podobne raziskave na področju VR v medicini so bile v preteklosti izvedene tudi znotraj iste fakultete. Primer tega je magistrsko delo Žige Koklja \cite{kokelj2018}, ki je raziskoval uporabo navidezne resničnosti v vizualizacijskem ogrodju Med3D, kjer je poudarek bil predvsem na integraciji VR-ja v spletna okolja ter izgradnji temeljev za 3D vizualizacijo anatomskih struktur.
+
+Na področju segmentacije medicinskih slik, ki je ključna za avtomatizirano generiranje in obdelavo anatomskih modelov, se uveljavljajo metode globokega učenja. Arhitektura U-Net, ki jo predstavljajo Ronneberger in sodelavci \cite{ronneberger2015unet}, velja za temeljni model pri semantični segmentaciji medicinskih slik. Nadaljnji napredek so prinesli pristopi, kot je nnU-Net, ki samodejno konfigurira arhitekturo in hiperparametre glede na vhodne podatke ter tako omogoča optimalne rezultate brez ročnega nastavljanja \cite{nnUNetSelfConf}.
+
+Pri obdelavi ultrazvočnih slik so raziskovalci, kot sta Yang in sod. \cite{yang2018generalizing} ter Dou in sod. \cite{dou2017hybrid}, uporabili konvolucijske nevronske mreže z elementi pozornosti (attention), s čimer so izboljšali natančnost segmentacije v pogojih nizke kakovosti slike — kar je pogosto pri ginekoloških slikah. V preglednem članku Litjensa in sodelavcev \cite{litjens2020deep} je poudarjeno, da globoke nevronske mreže predstavljajo prelomnico v analizi medicinskih slik, saj omogočajo zanesljivo detekcijo in klasifikacijo patoloških sprememb.
+
+Poleg tehničnih aspektov je za razumevanje maternične anatomije ključnega pomena tudi temeljito poznavanje biološke in klinične slike, kar je lepo zajeto v članku Ellisa \cite{nott2020anatomy}, ki sistematično prikazuje zgradbo in funkcije ženskega reproduktivnega sistema. Dopolnjujoče pa članek avtorjev Moro in Giudice \cite{AppOfArt} predstavlja uporabo umetne inteligence pri analizi ultrazvočnih slik benignih ginekoloških obolenj in s tem potrjuje uporabnost sodobnih AI-pristopov v realni klinični praksi.
+
+V članku Ravnik et al. \cite{ravnik2013audience} so avtorji predstavili metodo generiranja naracije glede na interakcijo uporabnika znotraj VR prostora, kar je eden od teoretičnih temeljev za razširitev izobraževalne vrednosti simulacijskih sistemov.
+
+Iz vsega navedenega je razvidno, da je področje virtualne histeroskopije utemeljeno tako na sodobnih tehnikah računalniškega vida in umetne inteligence kot tudi na temeljitem poznavanju anatomije in sodelovanju z medicinskimi strokovnjaki. Moje diplomsko delo se umešča prav na presečišče teh področij, z namenom dodatno izboljšati uporabniško izkušnjo in interaktivnost obstoječe VR simulacije, ter prispevati k razvoju orodij za varnejše in bolj učinkovito izobraževanje prihodnjih ginekologov.
+
+
+\chapter{Uporabljene metode in pristop}
+\label{ch2}
+
+Pri razvoju simulacije virtualne histeroskopije je bil uporabljen praktičen pristop, ki združuje najnovejše tehnike računalniške grafike, modeliranja anatomskih struktur in interaktivnosti v navidezni resničnosti. Projekt temelji na uporabi razvojnega okolja Unity v povezavi z VR-očali Meta Quest 2, kar omogoča visoko stopnjo interakcije in imerzivnosti za bodoče medicinske strokovnjake.
+
+Osrednji cilj je bil ustvariti realistično simulacijo notranjosti maternice (uterusa) ter prikazati osnovne postopke histeroskopije. V ta namen je bila uporabljena obstoječa baza 3D modelov iz repozitorija UterUS \cite{uterusgithub}, ki je bil razvit v sklopu Laboratorija za računalniško grafiko in multimedije na Fakulteti za računalništvo in informatiko UL \footnote{\url{https://www.fri.uni-lj.si}}. Modeli so bili dodatno obdelani, UV-unwrapped in optimizirani za uporabo v realnem času znotraj Unity-ja.
+
+Za prikaz notranjih struktur maternice je bila uporabljena tehnika teksturiranja in normal mappinga, da se doseže ustrezna stopnja realističnosti ob hkratni optimizaciji delovanja na samostojni napravi, kot je Meta Quest 2. Uporabniški vmesnik v VR okolju je bil oblikovan tako, da omogoča intuitivno interakcijo, kjer uporabnik uporablja kontrolerje za premikanje, rotacijo histeroskopa ter za izvajanje osnovnih diagnostičnih postopkov.
+
+Za spremljanje napredka uporabnika in izvajanje navodil je bil implementiran sistem interaktivnih ciljev (objectives), ki se dinamično posodabljajo glede na uporabnikove akcije v simulaciji. Poleg tega so bile vključene osnovne kolizijske simulacije in fizikalni odzivi, ki izboljšajo realističen občutek rokovanja z instrumenti.
+
+Metodološki pristop temelji na podobnih projektih iz literature, kot je simulator histeroskopije s strani Bohaka in sod. \cite{vrhysteroscopy2024}, ki izpostavlja pomen realističnega modeliranja in uporabniško izkušnjo v medicinskih VR aplikacijah. Prav tako so bile upoštevane smernice iz diplomskega dela Kokelj \cite{kokelj2018}, ki raziskuje implementacijo VR okolij v medicinsko vizualizacijo. Med razvojem je bil pomemben tudi prispevek mentorjev doc. dr. Cirila Bohaka in asist. Žige Lesarja, ki sta pomagala usmerjati tehnično izvedbo in zagotoviti strokovno-teoretsko ozadje.
+
+V kontekstu kasnejših razširitev simulacije je predvidena uporaba globokih konvolucijskih nevronskih mrež za segmentacijo anatomskih struktur, kot npr. U-Net \cite{ronneberger2015unet}, nnU-Net \cite{nnUNetSelfConf} ali pristopov, predstavljenih v \cite{yang2018generalizing} in \cite{dou2017hybrid}, kar bi omogočilo avtomatsko prepoznavanje patoloških sprememb na realnih podatkih v prihodnjih verzijah sistema.
+
+\section{Tehnična priprava 3D modelov za uporabo v realnem času}
+\label{sec:modelprep}
+
+Pri implementaciji 3D modelov v Unity okolje je bila ključnega pomena tehnična priprava mrež, ki vključuje topološko optimizacijo, ustvarjanje UV koordinat za teksturiranje in izvoz v primeren format.
+
+\subsection{Topološka optimizacija geometrije}
+
+Izvorni modeli iz zbirke UterUS so bili najprej očiščeni v programu Blender. Odstranjeni so bili:
+\begin{itemize}
+    \item nenavezani oglišča (angl. \textit{loose vertices}),
+    \item notranje in podvojene površine,
+    \item redundantni elementi geometrije.
+\end{itemize}
+
+Z namenom doseganja učinkovitega upodabljanja na napravi Meta Quest 2, ki ima omejena strojna sredstva, je bila izvedena optimizacija s pomočjo \texttt{Decimate Modifier}. Ta algoritem zmanjšuje število trikotnikov (\textit{triangles}) v mreži ob minimalni izgubi detajlov.
+
+\subsection{UV razvitje (Unwrapping)}
+
+Za pravilno teksturiranje notranjih anatomskih struktur je bilo potrebno ustvariti UV-koordinate, ki definirajo preslikavo 3D površine na 2D ravnino.
+
+Uporabljen je bil LSCM (Least Squares Conformal Mapping) algoritem, ki v Blenderju omogoča optimalno razvitje površine z minimalnimi deformacijami. Postopek je vključeval:
+\begin{enumerate}
+    \item ročno označevanje \textit{seams} – strateško izbranih robov modela, kjer se površina “razreže”,
+    \item avtomatsko razvitje z ukazom \texttt{Unwrap},
+    \item ročno preurejanje UV otokov za boljšo porazdelitev in zmanjšanje napak pri projekciji teksture.
+\end{enumerate}
+
+\subsection{Izvoz in integracija v Unity}
+
+Optimizirani modeli z ustreznimi UV koordinatami so bili izvoženi v formatu \texttt{.fbx}, ki je kompatibilen z Unity in omogoča ohranitev koordinatnega sistema, tekstur in metapodatkov. V Unity-ju so bili uporabljeni shaderji iz URP, ki podpirajo \texttt{normal mapping}, \texttt{ambient occlusion} in druge grafične učinke, s katerimi se doseže večja realističnost površin brez povečanja kompleksnosti geometrije.
+
+Pri pripravi materialov je bila uporabljena tudi osnovna oblika teksturnega pečenja (angl. \textit{texture baking}), kjer so bili normalni detajli iz visoko ločljivih modelov preslikani na nižje ločljivostne verzije z manj trikotniki. To omogoča, da modeli v simulaciji ohranijo vizualni vtis kompleksnosti, hkrati pa ostanejo primerni za delovanje na napravi z omejenimi zmogljivostmi, kot je Meta Quest 2.
+
+Za prihodnjo razširitev je predvidena implementacija sistema LOD, ki bo omogočal postopno prilagajanje kompleksnosti modela glede na oddaljenost od kamere, s čimer bi dodatno izboljšali zmogljivost simulacije brez vizualnih izgub.
+
+
+
+\chapter{Rezultati in analiza}
+\label{stroka}
+
+\section*{Akcijski načrt}
+
+\textbf{Cilj poglavja:}  
+Predstaviti rezultate razvoja simulacije, analizirati pridobljene podatke in podati interpretacijo glede uspešnosti implementacije in funkcionalnosti.
+
+\begin{enumerate}
+  \item Pregled vseh implementiranih funkcionalnosti simulacije in njihova kratka predstavitev.
+  
+  \item Prikaz vizualnih rezultatov simulacije (posnetki zaslona, diagrami ali grafi, če so relevantni).
+  
+  \item Analiza učinkovitosti in optimizacije sistema na podlagi tehničnih meritev (npr. odzivnost, zmogljivost).
+  
+  \item Interpretacija doseženih rezultatov v povezavi z zastavljenimi cilji simulacije.
+  
+  \item Identifikacija uspehov in področij, kjer simulacija še ni optimalna.
+  
+  \item Povezava rezultatov s teoretičnim ozadjem in podobnimi deli v literaturi.
+  
+  \item Priprava podlage za nadaljnjo diskusijo in zaključke.
+  
+  \item Pisanje osnutka poglavja in uskladitev s celotno strukturo diplomske naloge.
+\end{enumerate}
+
+\vspace{1em}
+\textbf{Predvideni časovni okvir:}
+
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Aktivnost} & \textbf{Časovni okvir} \\
+\hline
+Zbiranje in organizacija materialov & 1 dan \\
+Priprava vizualnih prikazov & 1 dan \\
+Analiza in interpretacija rezultatov & 2 dni \\
+Pisanje osnutka poglavja & 2 dni \\
+Uredniška korektura in usklajevanje & 1 dan \\
+\hline
+\textbf{Skupaj} & \textbf{7 dni} \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\chapter{Testiranje in evalvacija}
+\label{test}
+
+\section*{Akcijski načrt}
+
+\textbf{Cilj poglavja:}  
+Izvesti sistematično testiranje razvite simulacije, ovrednotiti njeno delovanje ter uporabniško izkušnjo, in predstaviti dobljene rezultate evalvacije.
+
+\begin{enumerate}
+  \item Opredelitev meril uspešnosti in kriterijev za testiranje simulacije (npr. natančnost, odzivnost, uporabniška zadovoljstva).
+  
+  \item Priprava testnih scenarijev in protokolov za funkcionalno testiranje vseh ključnih komponent simulacije.
+  
+  \item Izvedba tehničnih testov (zmogljivost sistema, stabilnost, kolizijske simulacije).
+  
+  \item Organizacija uporabniškega testiranja z izbranimi ciljnimi uporabniki (npr. medicinski študenti ali strokovnjaki).
+  
+  \item Zbiranje podatkov iz testiranj (kvantitativni in kvalitativni podatki, opazovanja).
+  
+  \item Analiza rezultatov testiranj in evalvacija uspešnosti glede na zastavljene kriterije.
+  
+  \item Identifikacija morebitnih napak, omejitev in predlogov za izboljšave.
+  
+  \item Pisanje poglavja, ki vključuje opis metodologije testiranja, predstavljene rezultate in interpretacijo.
+  
+  \item Priprava zaključkov in predlogov za prihodnje delo na podlagi evalvacije.
+\end{enumerate}
+
+\vspace{1em}
+\textbf{Predvideni časovni okvir:}
+
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Aktivnost} & \textbf{Časovni okvir} \\
+\hline
+Priprava testnih protokolov & 2 dni \\
+Izvedba tehničnih testov & 2 dni \\
+Organizacija in izvedba uporabniških testiranj & 3 dni \\
+Zbiranje in analiza podatkov & 2 dni \\
+Pisanje poglavja & 2 dni \\
+Korekture in uskladitev vsebine & 1 dan \\
+\hline
+\textbf{Skupaj} & \textbf{12 dni} \\
+\hline
+\end{tabular}
+\end{center}
+
+\chapter{Zaključek in nadaljnje delo}
+\label{zakljucek}
+
+\section*{Akcijski načrt za poglavje}
+
+\begin{itemize}
+  \item Povzetek ključnih rezultatov in dosežkov projekta.
+  \item Kritična refleksija o doseženem in morebitnih omejitvah.
+  \item Opredelitev možnih smeri za nadaljnji razvoj in izboljšave simulacije.
+  \item Kratka predstavitev potencialnih aplikacij in uporabe v praksi.
+  \item Priprava in lektoriranje besedila.
+\end{itemize}
+
+
+%\cleardoublepage
+%\addcontentsline{toc}{chapter}{Literatura}
+
+% če imaš težave poravnati desni rob bibliografije, potem odkomentiraj spodnjo vrstico
+\raggedright
+
+\printbibliography[heading=bibintoc,type=article,title={Članki v revijah}]
+
+\printbibliography[heading=bibintoc,type=inproceedings,title={Članki v zbornikih}]
+
+\printbibliography[heading=bibintoc,type=incollection,title={Poglavja v knjigah}]
+
+% v zadnji verziji diplomskega dela običajno združiš vse tri vrste referenc v en sam seznam in
+% izpustiš delne sezname
+\printbibliography[heading=bibintoc,title={Literatura}]
+
+\end{document}
